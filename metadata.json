@@ -1,0 +1,6 @@
+{
+  "name": "SMART LOCKER – Digital Logic Security System",
+  "description": "Interactive digital logic security simulator demonstrating 4-bit XNOR (XOR + NOT) and AND gate password verification modeled on a LabVIEW 7.1 capstone architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-950: #0a1326;
+  --color-navy-900: #101d3a;
+  --color-navy-800: #182a52;
+  --color-royal-700: #123b75;
+  --color-royal-600: #174a91;
+  --color-royal-500: #2161ba;
+  --color-teal-500: #13b8a6;
+  --color-teal-600: #0e9485;
+  --color-gold-400: #f5c84c;
+  --color-gold-500: #f2b928;
+  --color-canvas: #f4f7fc;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f4f7fc;
+    color: #101d3a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Signal flow animation for energized digital logic wires */
+@keyframes wireFlow {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.wire-energized {
+  stroke-dasharray: 8 4;
+  animation: wireFlow 0.75s linear infinite;
+}
+
+.wire-paused {
+  stroke-dasharray: 4 4;
+}
+
+/* Subtle error shake on denied locker attempt */
+@keyframes lockerShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-locker-shake {
+  animation: lockerShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Realistic LED radial glow */
+.led-unlocked-glow {
+  box-shadow:
+    0 0 8px 2px rgba(16, 185, 129, 0.8),
+    0 0 20px 6px rgba(19, 184, 166, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.led-locked-glow {
+  box-shadow:
+    0 0 8px 2px rgba(239, 68, 68, 0.85),
+    0 0 20px 6px rgba(220, 38, 38, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.75);
+}
+
+.led-blue-glow {
+  box-shadow:
+    0 0 6px 1px rgba(56, 189, 248, 0.75),
+    0 0 14px 3px rgba(23, 74, 145, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.led-off-bezel {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.65);
+}
+
+/* Brushed stainless-steel metallic surface */
+.brushed-steel-frame {
+  background: linear-gradient(
+    145deg,
+    #cbd5e1 0%,
+    #94a3b8 18%,
+    #e2e8f0 38%,
+    #64748b 58%,
+    #cbd5e1 80%,
+    #475569 100%
+  );
+}
+
+.brushed-steel-vertical {
+  background: linear-gradient(
+    90deg,
+    #64748b 0%,
+    #cbd5e1 28%,
+    #f1f5f9 50%,
+    #94a3b8 74%,
+    #475569 100%
+  );
+}
+
+.brushed-steel-horizontal {
+  background: linear-gradient(
+    180deg,
+    #e2e8f0 0%,
+    #94a3b8 35%,
+    #cbd5e1 60%,
+    #475569 100%
+  );
+}
+
+/* Dark navy powder-coated armored metallic body */
+.navy-armor-body {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 42%),
+    linear-gradient(145deg, #17274d 0%, #101d3a 52%, #091228 100%);
+}
+
+/* Glowing blue OLED glass display */
+.oled-blue-panel {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.22), transparent 70%),
+    linear-gradient(180deg, #091b3e 0%, #06122b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(125, 211, 252, 0.28),
+    inset 0 0 18px rgba(23, 74, 145, 0.55),
+    0 0 14px rgba(56, 189, 248, 0.14);
+}
+
+/* Brief red indicator flash on denied attempt */
+@keyframes deniedFlash {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px 2px rgba(239, 68, 68, 0.85), 0 0 20px 6px rgba(220, 38, 38, 0.5);
+  }
+  25%, 65% {
+    opacity: 0.35;
+    box-shadow: 0 0 2px 0 rgba(239, 68, 68, 0.3);
+  }
+  45%, 85% {
+    opacity: 1;
+    box-shadow: 0 0 14px 5px rgba(239, 68, 68, 1), 0 0 32px 10px rgba(220, 38, 38, 0.75);
+  }
+}
+
+.animate-denied-flash {
+  animation: deniedFlash 0.85s ease-in-out 1;
+}
+
+/* 3D perspective for thick reinforced locker door swing around left hinge axis */
+.locker-perspective {
+  perspective: 1200px;
+  perspective-origin: 62% 48%;
+}
+
+.locker-door-3d {
+  transform-origin: 0px center;
+  transform-style: preserve-3d;
+  transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.locker-door-closing {
+  transform-origin: 0px center;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.locker-door-open {
+  transform: rotateY(-90deg);
+}
+
+.locker-door-closed {
+  transform: rotateY(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire-energized {
+    animation: none;
+  }
+  .animate-locker-shake {
+    animation: none;
+  }
+  .animate-denied-flash {
+    animation: none;
+  }
+  .locker-door-3d,
+  .locker-door-closing {
+    transition: transform 0.15s ease;
+  }
+}
+
